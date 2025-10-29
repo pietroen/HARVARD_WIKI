@@ -1,0 +1,28 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Create New Entry
+{% endblock %}
+
+{% block body %}
+    <h1>Create New Entry</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="title">Title:</label>
+            <input type="text" name="title" id="title" class="form-control" value="{{ title|default:'' }}">
+        </div>
+        <div class="form-group">
+            <label for="content">Content (in Markdown):</label>
+            <textarea name="content" id="content" class="form-control" rows="10">{{ content|default:'' }}</textarea>
+        </div>
+        <input type="submit" value="Save" class="btn btn-primary">
+    </form>
+{% endblock %}

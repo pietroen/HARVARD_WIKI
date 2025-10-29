@@ -1,0 +1,1 @@
+FastAPI is a modern, high-performance web framework for building APIs with [Python](/wiki/Python) 3.7+ based on standard Python type hints. It is designed to be easy to use and learn, while offering features like:
